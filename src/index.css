@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F3E9DC;
+  color: #2B1B12;
+}
+
+::selection {
+  background-color: #A9642A;
+  color: #FBF6EE;
+}
+
+:focus-visible {
+  outline: 2px solid #A9642A;
+  outline-offset: 3px;
+}
+
+/* torn / perforated edge used on the "brew ticket" menu cards */
+.ticket-edge {
+  --r: 10px;
+  --d: 20px;
+  mask-image: radial-gradient(circle at var(--d) var(--r), transparent calc(var(--r) - 0.5px), black var(--r));
+  mask-size: var(--d) 100%;
+  mask-repeat: repeat-x;
+  mask-position: -6px 0;
+}
+
+.ticket-edge-bottom {
+  --r: 10px;
+  --d: 20px;
+  mask-image: radial-gradient(circle at var(--d) calc(100% - var(--r)), transparent calc(var(--r) - 0.5px), black var(--r));
+  mask-size: var(--d) 100%;
+  mask-repeat: repeat-x;
+  mask-position: -6px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
