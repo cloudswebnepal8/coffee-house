@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 const links = [
   { label: "About", href: "/#about", type: "anchor" },
   { label: "Menu", href: "/menu", type: "page" },
-  { label: "Words", href: "/#words", type: "anchor" },
+  { label: "app", href: "/#app", type: "anchor" },
   { label: "Visit", href: "/#visit", type: "anchor" },
 ];
 
