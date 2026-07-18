@@ -2,28 +2,28 @@ import { useState } from "react";
 import Footer from "../components/Footer";
 
 // Coffee Images
-import coffee1 from "../assets/image/coffee/coffee (1).jpg";
-import coffee2 from "../assets/image/coffee/coffee (2).jpg";
-import coffee3 from "../assets/image/coffee/coffee (3).jpg";
-import coffee4 from "../assets/image/coffee/coffee (4).jpg";
-import coffee5 from "../assets/image/coffee/coffee (5).jpg";
-import coffee6 from "../assets/image/coffee/coffee (6).jpg";
+import coffee1 from "../assets/image/coffee/coffee (1).webp";
+import coffee2 from "../assets/image/coffee/coffee (2).webp";
+import coffee3 from "../assets/image/coffee/coffee (3).webp";
+import coffee4 from "../assets/image/coffee/coffee (4).webp";
+import coffee5 from "../assets/image/coffee/coffee (5).webp";
+import coffee6 from "../assets/image/coffee/coffee (6).webp";
 
 // Tea Images
-import tea1 from "../assets/image/tea/tea (1).jpg";
-import tea2 from "../assets/image/tea/tea (2).jpg";
-import tea3 from "../assets/image/tea/tea (3).jpg";
-import tea4 from "../assets/image/tea/tea (4).jpg";
-import tea5 from "../assets/image/tea/tea (5).jpg";
-import tea6 from "../assets/image/tea/tea (6).jpg";
+import tea1 from "../assets/image/tea/tea (1).webp";
+import tea2 from "../assets/image/tea/tea (2).webp";
+import tea3 from "../assets/image/tea/tea (3).webp";
+import tea4 from "../assets/image/tea/tea (4).webp";
+import tea5 from "../assets/image/tea/tea (5).webp";
+import tea6 from "../assets/image/tea/tea (6).webp";
 
 // Dessert Images
-import dessert1 from "../assets/image/dessert/dessert (1).jpg";
-import dessert2 from "../assets/image/dessert/dessert (2).jpg";
-import dessert3 from "../assets/image/dessert/dessert (3).jpg";
-import dessert4 from "../assets/image/dessert/dessert (4).jpg";
-import dessert5 from "../assets/image/dessert/dessert (5).jpg";
-import dessert6 from "../assets/image/dessert/dessert (6).jpg";
+import dessert1 from "../assets/image/dessert/dessert (1).webp";
+import dessert2 from "../assets/image/dessert/dessert (2).webp";
+import dessert3 from "../assets/image/dessert/dessert (3).webp";
+import dessert4 from "../assets/image/dessert/dessert (4).webp";
+import dessert5 from "../assets/image/dessert/dessert (5).webp";
+import dessert6 from "../assets/image/dessert/dessert (6).webp";
 
 const menuItems = {
   coffee: [
