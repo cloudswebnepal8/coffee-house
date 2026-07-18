@@ -99,6 +99,7 @@ export default function About() {
           <img
             src={about4}
             alt="Coffee Shop"
+           loading="lazy"
             className="w-full h-[420px] object-cover rounded-3xl"
           />
         </div>

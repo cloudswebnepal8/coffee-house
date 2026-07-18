@@ -179,6 +179,7 @@ export default function MenuPage() {
               <img
                 src={item.image}
                 alt={item.name}
+                loading="lazy"
                 className="w-full h-72 object-cover"
               />
 

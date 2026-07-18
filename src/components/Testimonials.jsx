@@ -61,11 +61,12 @@ export default function Testimonials() {
         {/* Right Side */}
 
         <div className="flex justify-center">
-          <img
-            src={phone}
-            alt="Coffee App"
-            className="w-full max-w-xl object-contain"
-          />
+         <img
+  src={phone}
+  alt="Coffee App"
+  loading="lazy"
+  className="w-full max-w-xl object-contain"
+/>
         </div>
 
       </div>
