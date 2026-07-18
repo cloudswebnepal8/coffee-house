@@ -1,37 +1,74 @@
-const words = [
-  {
-    quote: 'The cardamom bun alone is worth the trip across town. I bring my laptop and stay for hours.',
-    name: 'R. Odom',
-  },
-  {
-    quote: 'Best pour-over in the neighborhood, and the staff actually remember your order.',
-    name: 'J. Nakamura',
-  },
-  {
-    quote: 'It smells like a roastery because it is one. You can taste the difference.',
-    name: 'M. Alvarez',
-  },
-]
+import { FaApple, FaGooglePlay } from "react-icons/fa";
+import phone from "../assets/image/app/phone.png";
 
 export default function Testimonials() {
   return (
-    <section id="words" className="px-6 md:px-10 py-24 md:py-32 bg-cream border-y border-coffee-900/10">
-      <div className="max-w-6xl mx-auto">
-        <p className="font-mono text-[13px] uppercase tracking-[0.25em] text-caramel mb-16">In their words</p>
-        <div className="grid md:grid-cols-3 gap-12">
-          {words.map((w, i) => (
-            <figure key={i} className="flex flex-col">
-              <span className="font-display text-5xl text-caramel/40 leading-none mb-4">"</span>
-              <blockquote className="font-display text-xl md:text-2xl italic text-coffee-950 leading-snug flex-1">
-                {w.quote}
-              </blockquote>
-              <figcaption className="font-mono text-[12px] uppercase tracking-widest text-coffee-800/60 mt-6 border-t border-coffee-900/15 pt-4">
-                {w.name}
-              </figcaption>
-            </figure>
-          ))}
+    <section
+      id="app"
+      className="bg-[#efe2d6] py-24 px-6 md:px-12"
+    >
+      <div className="max-w-7xl mx-auto grid lg:grid-cols-2 items-center gap-20">
+
+        {/* Left Side */}
+        <div>
+
+          <h2 className="text-5xl md:text-7xl font-bold leading-tight text-[#2e2e2e]">
+            <span className="italic text-[#b58c6b]">
+              Download
+            </span>{" "}
+            our apps to
+            <br />
+            start ordering
+          </h2>
+
+          <p className="mt-10 text-xl text-gray-700 max-w-xl leading-9">
+            Download the Resource app today and experience the comfort
+            of ordering your favorite coffee from wherever you are.
+          </p>
+
+          <div className="flex flex-wrap gap-6 mt-12">
+
+            <button className="flex items-center gap-4 border border-gray-500 rounded-full px-8 py-4 hover:bg-white transition">
+
+              <FaApple className="text-4xl" />
+
+              <div className="text-left">
+                <p className="text-sm">Available on the</p>
+                <h3 className="text-2xl font-semibold">
+                  App Store
+                </h3>
+              </div>
+
+            </button>
+
+            <button className="flex items-center gap-4 border border-gray-500 rounded-full px-8 py-4 hover:bg-white transition">
+
+              <FaGooglePlay className="text-3xl" />
+
+              <div className="text-left">
+                <p className="text-sm">Available on</p>
+                <h3 className="text-2xl font-semibold">
+                  Google Play
+                </h3>
+              </div>
+
+            </button>
+
+          </div>
+
         </div>
+
+        {/* Right Side */}
+
+        <div className="flex justify-center">
+          <img
+            src={phone}
+            alt="Coffee App"
+            className="w-full max-w-xl object-contain"
+          />
+        </div>
+
       </div>
     </section>
-  )
+  );
 }
