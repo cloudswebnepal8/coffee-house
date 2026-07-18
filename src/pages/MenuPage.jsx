@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Footer from "../components/Footer";
+import MenuModal from "../components/MenuModal";
 
 // Coffee Images
 import coffee1 from "../assets/image/coffee/coffee (1).webp";
@@ -146,7 +147,7 @@ const menuItems = {
 
 export default function MenuPage() {
   const [category, setCategory] = useState("coffee");
-
+const [selectedItem, setSelectedItem] = useState(null);
   return (
     <>
       <section className="min-h-screen bg-[#efe0d1] pt-32 pb-20 px-6">
@@ -172,10 +173,11 @@ export default function MenuPage() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-14 max-w-6xl mx-auto">
           {menuItems[category].map((item) => (
-            <div
-              key={item.name}
-              className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition"
-            >
+           <div
+  key={item.name}
+  onClick={() => setSelectedItem(item)}
+  className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition cursor-pointer"
+>
               <img
                 src={item.image}
                 alt={item.name}
@@ -200,7 +202,10 @@ export default function MenuPage() {
           ))}
         </div>
       </section>
-
+<MenuModal
+  item={selectedItem}
+  onClose={() => setSelectedItem(null)}
+/>
       <Footer />
     </>
   );
