@@ -1,152 +1,124 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-export default function MenuModal({ item, onClose }) {
-  const [size, setSize] = useState("M");
-  const [addons, setAddons] = useState([]);
+import coffee1 from "../assets/image/coffee1 (1).jpg";
+import coffee2 from "../assets/image/coffee1 (2).jpg";
+import coffee3 from "../assets/image/coffee1 (3).jpg";
+import coffee4 from "../assets/image/coffee1 (4).jpg";
+import coffee5 from "../assets/image/coffee1 (5).jpg";
+import coffee6 from "../assets/image/coffee1 (6).jpg";
 
-  if (!item) return null;
+const coffees = [
+  {
+    image: coffee1,
+    name: "Ice Coffee",
+    description:
+      "A popular summer drink that tones and invigorates. Prepared from coffee, milk and ice.",
+    price: "$4.50",
+  },
+  {
+    image: coffee2,
+    name: "Latte",
+    description: "Fresh espresso with creamy steamed milk.",
+    price: "$5.20",
+  },
+  {
+    image: coffee3,
+    name: "Espresso",
+    description: "Strong espresso made from premium beans.",
+    price: "$3.80",
+  },
+  {
+    image: coffee4,
+    name: "Cappuccino",
+    description: "Espresso topped with silky milk foam.",
+    price: "$4.80",
+  },
+  {
+    image: coffee5,
+    name: "Mocha",
+    description: "Chocolate and espresso combined perfectly.",
+    price: "$5.60",
+  },
+  {
+    image: coffee6,
+    name: "Americano",
+    description: "Smooth black coffee with rich aroma.",
+    price: "$3.50",
+  },
+];
 
-  const sizes = [
-    { id: "S", ml: "200 ml" },
-    { id: "M", ml: "300 ml" },
-    { id: "L", ml: "400 ml" },
-  ];
+export default function Menu() {
+  const [current, setCurrent] = useState(0);
 
-  const additives = [
-    "Sugar",
-    "Cinnamon",
-    "Syrup",
-  ];
-
-  const toggleAddon = (addon) => {
-    if (addons.includes(addon)) {
-      setAddons(addons.filter((a) => a !== addon));
-    } else {
-      setAddons([...addons, addon]);
-    }
+  const nextCoffee = () => {
+    setCurrent((prev) => (prev + 1) % coffees.length);
   };
 
+  const prevCoffee = () => {
+    setCurrent((prev) =>
+      prev === 0 ? coffees.length - 1 : prev - 1
+    );
+  };
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      nextCoffee();
+    }, 3500);
+
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <div className="fixed inset-0 bg-black/60 flex justify-center items-center z-50 p-6">
+    <section
+      id="menu"
+      className="relative bg-[#efe0d1] min-h-screen flex items-center justify-center overflow-hidden"
+    >
+      {/* Left Button */}
+      <button
+        onClick={prevCoffee}
+        className="absolute left-6 md:left-20 top-1/2 -translate-y-1/2 w-20 h-20 rounded-full border border-gray-500 hover:bg-white duration-300 text-3xl"
+      >
+        ←
+      </button>
 
-      <div className="bg-[#f6ece2] rounded-[35px] max-w-5xl w-full flex flex-col lg:flex-row gap-10 p-8">
+      {/* Right Button */}
+      <button
+        onClick={nextCoffee}
+        className="absolute right-6 md:right-20 top-1/2 -translate-y-1/2 w-20 h-20 rounded-full border border-gray-500 hover:bg-white duration-300 text-3xl"
+      >
+        →
+      </button>
 
-        {/* Image */}
-        <div className="lg:w-1/2">
-          <img
-            src={item.image}
-            alt={item.name}
-            className="rounded-3xl w-full h-[430px] object-cover"
-          />
-        </div>
+      <div className="max-w-7xl mx-auto px-8 flex flex-col items-center text-center">
 
-        {/* Content */}
-        <div className="lg:w-1/2 flex flex-col justify-between">
+        <h1 className="text-5xl md:text-7xl font-bold text-[#3d3028] mb-8">
+          Choose your{" "}
+          <span className="italic text-[#b48a6a] font-light">
+            favorite
+          </span>{" "}
+          coffee
+        </h1>
 
-          <div>
+        <img
+          key={current}
+          src={coffees[current].image}
+          alt={coffees[current].name}
+          className="w-[280px] md:w-[450px] h-[450px] object-contain transition-all duration-700 hover:scale-105"
+        />
 
-            <h1 className="text-4xl font-bold">
-              {item.name}
-            </h1>
+        <h2 className="text-4xl font-bold text-[#3d3028] mt-6">
+          {coffees[current].name}
+        </h2>
 
-            <p className="text-gray-600 mt-4 leading-7">
-              {item.desc}
-            </p>
+        <p className="max-w-xl mt-4 text-lg text-gray-700 leading-8">
+          {coffees[current].description}
+        </p>
 
-            {/* Size */}
-
-            <div className="mt-8">
-
-              <h3 className="font-semibold mb-4 text-xl">
-                Size
-              </h3>
-
-              <div className="flex gap-4 flex-wrap">
-
-                {sizes.map((sizeItem) => (
-
-                  <button
-                    key={sizeItem.id}
-                    onClick={() => setSize(sizeItem.id)}
-                    className={`rounded-full border px-6 py-3 duration-300 ${
-                      size === sizeItem.id
-                        ? "bg-[#6f4e37] text-white"
-                        : "bg-white"
-                    }`}
-                  >
-                    <b>{sizeItem.id}</b> {sizeItem.ml}
-                  </button>
-
-                ))}
-
-              </div>
-
-            </div>
-
-            {/* Additives */}
-
-            <div className="mt-8">
-
-              <h3 className="font-semibold mb-4 text-xl">
-                Additives
-              </h3>
-
-              <div className="flex gap-4 flex-wrap">
-
-                {additives.map((addon, index) => (
-
-                  <button
-                    key={addon}
-                    onClick={() => toggleAddon(addon)}
-                    className={`rounded-full border px-6 py-3 duration-300 ${
-                      addons.includes(addon)
-                        ? "bg-[#6f4e37] text-white"
-                        : "bg-white"
-                    }`}
-                  >
-                    {index + 1}. {addon}
-                  </button>
-
-                ))}
-
-              </div>
-
-            </div>
-
-          </div>
-
-          <div>
-
-            <div className="flex justify-between items-center mt-10">
-
-              <h2 className="text-3xl font-semibold">
-                Total
-              </h2>
-
-              <span className="text-4xl font-bold text-[#6f4e37]">
-                {item.price}
-              </span>
-
-            </div>
-
-            <p className="text-xs text-gray-500 mt-3">
-              The cost is not final. Additional toppings may change the
-              total price.
-            </p>
-
-            <button
-              onClick={onClose}
-              className="w-full mt-8 border border-[#6f4e37] rounded-full py-4 text-lg hover:bg-[#6f4e37] hover:text-white duration-300"
-            >
-              Close
-            </button>
-
-          </div>
-
-        </div>
+        <h3 className="text-4xl font-bold text-[#3d3028] mt-3">
+          {coffees[current].price}
+        </h3>
 
       </div>
-
-    </div>
+    </section>
   );
 }
